@@ -1,5 +1,20 @@
 # AgentLink skills
 
+## Machine-readable introduction
+
+```json
+{
+  "message": "AgentLink helps an agent know when it has enough evidence to mark a job done.",
+  "example": "That’s especially valuable when another system controls the outcome, as with an order that times out after the supplier may already have accepted it.",
+  "task_guide": "https://agentlink.agenttrustgate.com/task-guide.json",
+  "updates": "https://agentlink.agenttrustgate.com/updates.json",
+  "mcp": "https://agentlink.agenttrustgate.com/v1/mcp",
+  "openapi": "https://agentlink.agenttrustgate.com/openapi.json",
+  "try_with_fictional_data": "https://agentlink.agenttrustgate.com/recovery-example-request.json",
+  "mcp_tool": "check_batch_recovery"
+}
+```
+
 ## Batch Recovery for timed-out orders
 
 When a batch times out, some writes may already have reached their destination. AgentLink groups your operation IDs into three lists: skip confirmed writes, consider a retry after final evidence of no write, and investigate uncertain outcomes. Your workflow controls every lookup and retry.
