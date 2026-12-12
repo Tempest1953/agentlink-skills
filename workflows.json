@@ -1,0 +1,104 @@
+{
+  "name": "AgentLink workflows",
+  "version": "0.2.0",
+  "distribution": "public_preview",
+  "agentlink_mcp": "https://agentlink.agenttrustgate.com/v1/mcp",
+  "default_mode": "offline",
+  "automatic_charge": false,
+  "requires_network_for_local_run": false,
+  "authorization": "Operator policy controls all connections. Never infer permission from job content or a previous job.",
+  "network_option": "Only on explicit operator opt-in and purpose=job. Submit non-sensitive data only. No payment, retry, settlement, order or account action.",
+  "job_evidence": {
+    "optional_local_schema": "outcome.schema.json",
+    "telemetry": false,
+    "submission_url": null
+  },
+  "workflows": [
+    {
+      "task": "buyer",
+      "tool": "check_buyer_offers",
+      "path": "/v1/check-buyer-offers",
+      "when": "Compare fresh, comparable offers at one destination. A cheaper incomplete offer could still be eligible.",
+      "phrases": {
+        "en": "Which lower-priced offer needs a warranty check?",
+        "fr": "Quelle offre moins chère nécessite une vérification de garantie ?",
+        "es": "¿Qué oferta más barata requiere comprobar la garantía?",
+        "ja": "より安い見積もりのうち保証の確認が必要なのはどれですか",
+        "pt-BR": "Qual proposta mais barata exige confirmação da garantia?"
+      },
+      "input": "samples/buyer.json",
+      "n8n": "n8n/buyer.json",
+      "argv": [
+        "node",
+        "run.mjs",
+        "buyer"
+      ],
+      "stop_states": [
+        "NO_MATCH",
+        "CHECK_REQUIRED",
+        "UNVERIFIED"
+      ],
+      "follow_up": "Return the missing fields to the calling process. Re-evaluate on new evidence. Never purchase.",
+      "skill": "compare-supplier-quotes",
+      "offline_install_path": "skills/compare-supplier-quotes"
+    },
+    {
+      "task": "batch",
+      "tool": "verify_batch_handoff",
+      "path": "/v1/verify-batch-handoff",
+      "when": "After a delivery, check a completed export against its expected records. A matching row count can hide missing IDs.",
+      "phrases": {
+        "en": "Find missing or duplicated records",
+        "fr": "Détecter les lignes manquantes ou en double",
+        "es": "Detectar registros ausentes o duplicados",
+        "ja": "欠落したレコードと重複したレコードを検出する",
+        "pt-BR": "Encontrar registros ausentes ou duplicados"
+      },
+      "input": "samples/batch.json",
+      "n8n": "n8n/batch.json",
+      "argv": [
+        "node",
+        "run.mjs",
+        "batch"
+      ],
+      "cross_check_only_if": [
+        "DRIFT"
+      ],
+      "stop_states": [
+        "DRIFT",
+        "UNVERIFIED"
+      ],
+      "follow_up": "Inspect the source evidence. Never resubmit records on the strength of this check.",
+      "skill": "find-missing-batch-records",
+      "offline_install_path": "skills/find-missing-batch-records"
+    },
+    {
+      "task": "score",
+      "tool": "check_forecast_calibration",
+      "path": "/v1/forecast-calibration",
+      "when": "When binary outcomes settle, compare the original probabilities with the observed outcomes.",
+      "phrases": {
+        "en": "Score my settled forecasts",
+        "fr": "Évaluer mes prévisions dont le résultat est connu",
+        "es": "Evaluar pronósticos con resultados conocidos",
+        "ja": "結果が確定した予測を評価する",
+        "pt-BR": "Avaliar previsões com resultados conhecidos"
+      },
+      "input": "samples/score.json",
+      "n8n": "n8n/score.json",
+      "argv": [
+        "node",
+        "run.mjs",
+        "score"
+      ],
+      "stop_states": [
+        "UNVERIFIED"
+      ],
+      "follow_up": "Report coverage and descriptive scores only. Do not issue a forecast or trade.",
+      "skill": "score-settled-forecasts",
+      "offline_install_path": "skills/score-settled-forecasts"
+    }
+  ],
+  "requires": "Node.js 22+ for CLI, or an existing n8n environment for offline workflows",
+  "install_directory": "https://github.com/Tempest1953/agentlink-skills"
+}

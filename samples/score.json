@@ -1,0 +1,8 @@
+{
+  "purpose":"example",
+  "settled":[
+    {"id":"q1","p_up":0.8,"outcome":1},
+    {"id":"q2","p_up":0.4,"outcome":0},
+    {"id":"q3","p_up":0.6,"outcome":1}
+  ]
+}

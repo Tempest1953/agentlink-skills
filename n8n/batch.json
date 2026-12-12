@@ -1,0 +1,53 @@
+{
+  "name": "AgentLink verify_batch_handoff • offline",
+  "nodes": [
+    {
+      "id": "9c6805f3-ffcc-4543-84d0-5d579b873400",
+      "name": "One job",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "9c6805f3-ffcc-4543-84d0-5d579b873401",
+      "name": "Local check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Portable, deterministic code. No imports, storage, callbacks or network access.\n// The n8n generator embeds this same implementation in a Code node.\nconst tools = {\n  batch: ['verify_batch_handoff', '/v1/verify-batch-handoff'],\n  buyer: ['check_buyer_offers', '/v1/check-buyer-offers'],\n  score: ['check_forecast_calibration', '/v1/forecast-calibration']\n};\nfunction requireThat(value, code = 'INPUT_REJECTED') {\n  if (!value) throw Error(code);\n}\nfunction exact(obj, names) {\n  const keys = names.split(' ');\n  requireThat(obj && typeof obj === 'object' && !Array.isArray(obj) &&\n    Object.keys(obj).length === keys.length && keys.every(k => Object.hasOwn(obj,k)), 'CHECK_FIELDS');\n}\nfunction list(xs, max, min = 1) {\n  requireThat(Array.isArray(xs) && xs.length >= min && xs.length <= max, 'CHECK_COUNT');\n}\nfunction alias(s) {\n  requireThat(typeof s === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$/.test(s), 'CHECK_ALIAS');\n}\nfunction unique(rows) {\n  const ids = rows.map(r => r.id);\n  ids.forEach(alias);\n  requireThat(new Set(ids).size === ids.length, 'DUPLICATE_ID');\n}\nfunction batch(job) {\n  exact(job,'purpose expected received');\n  list(job.expected,200);\n  list(job.received,200,0);\n  // Only equality is needed. Recode both keys and values inside this invocation.\n  const ids = new Map(), values = new Map();\n  function ordinal(map, value) {\n    if (!map.has(value)) map.set(value, map.size+1);\n    return map.get(value);\n  }\n  function encode(row) {\n    exact(row,'id value');\n    alias(row.id);\n    const v = row.value;\n    requireThat((typeof v === 'string' && v.length > 0 && v.length <= 256) ||\n      Number.isSafeInteger(v) || typeof v === 'boolean', 'CHECK_VALUE');\n    return {id: 'r'+ordinal(ids,row.id), v: ordinal(values,v)};\n  }\n  const baseline = job.expected.map(encode), candidate = job.received.map(encode);\n  unique(job.expected);\n  const expected = new Map(baseline.map(x=>[x.id,x.v]));\n  const counts = {baseline:baseline.length,candidate:candidate.length,matched:0};\n  const freq = new Map(), issues = [], retry_ids = [];\n  for (const {id} of candidate) {\n    freq.set(id,(freq.get(id)||0)+1);\n    if (freq.get(id) === 2) issues.push({code:'CANDIDATE_DUPLICATE_ID',id});\n  }\n  for (const {id,v} of baseline) {\n    if (freq.get(id)>1) continue;\n    if (!freq.has(id)) issues.push({code:'MISSING_RECORD',id});\n    else if (!candidate.some(x=>x.id===id && x.v===v)) issues.push({code:'FIELDS_CHANGED',id,fields:['v']});\n    else {counts.matched++;continue;}\n    retry_ids.push(id);\n  }\n  for (const id of freq.keys()) if (!expected.has(id)) issues.push({code:'UNEXPECTED_RECORD',id});\n  const status = issues.length ? 'DRIFT' : 'MATCH';\n  const request = {key_field:'id',compare_fields:['v'],baseline,candidate};\n  const answer = {status,scope:'SUPPLIED_BATCH_RECORDS',counts,retry_ids,issues};\n  // rN maps to the Nth distinct input ID in expected-then-received order.\n  return {request,answer,decision:{status,counts,issues:issues.map(({id,code})=>({row:id,code}))},\n    eligible:status==='DRIFT'};\n}\nfunction utc(s) {\n  requireThat(typeof s === 'string' && /^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$/.test(s) &&\n    Number.isFinite(Date.parse(s)) && new Date(s).toISOString()===s.slice(0,-1)+'.000Z','CHECK_TIMESTAMP');\n  return Date.parse(s);\n}\nfunction integer(x, max=1000000000) {\n  requireThat(Number.isSafeInteger(x) && x>=0 && x<=max,'CHECK_RANGE');\n}\nfunction buyer(job) {\n  exact(job,'purpose item currency condition as_of max_age_minutes min_warranty_months offers');\n  list(job.offers,100);\n  alias(job.item);\n  requireThat(typeof job.currency==='string' && /^[A-Z]{3}$/.test(job.currency)\n    && ['new','used','refurbished'].includes(job.condition),'CHECK_PRODUCT');\n  const timestamp = utc(job.as_of);\n  integer(job.max_age_minutes,10080);requireThat(job.max_age_minutes>=1);\n  integer(job.min_warranty_months,1200); requireThat(job.min_warranty_months>=1);\n  const complete=[], pending=[];\n  const quotes = job.offers.map((o,i)=>{\n    exact(o,'id item currency condition observed_at in_stock price_minor delivery_minor fees_minor warranty_months');\n    requireThat(o.item===job.item && job.currency===o.currency && job.condition===o.condition,'NOT_COMPARABLE');\n    integer(o.price_minor);\n    for(const n of [o.delivery_minor,o.fees_minor]) if(n!==null) integer(n);\n    if (o.warranty_months!==null) integer(o.warranty_months,1200);\n    requireThat([true,false,null].includes(o.in_stock));\n    const age=timestamp-utc(o.observed_at);\n    const id='q'+(i+1), total=o.price_minor+(o.delivery_minor??0)+(o.fees_minor??0);\n    const stale=age<0 || age>job.max_age_minutes*60000;\n    // A stale or future observation cannot support an exclusion or a price.\n    requireThat(!stale,'REFRESH_QUOTES');\n    if(o.in_stock!==false && (o.warranty_months===null || o.warranty_months>=job.min_warranty_months)) {\n      const missing=[];\n      if(o.in_stock===null) missing.push('stock');\n      if(o.warranty_months===null) missing.push('warranty');\n      if(o.delivery_minor===null) missing.push('delivery_cost');\n      if(o.fees_minor===null) missing.push('tax_and_other_fees');\n      if(missing.length) pending.push({id,total,missing});\n      else complete.push({id,total});\n    }\n    return {id,product_id:'item',seller:'withheld',source:'withheld',currency:job.currency,\n      condition:job.condition,observed_at:o.observed_at,in_stock:o.in_stock,price_minor:o.price_minor,\n      delivery_minor:o.delivery_minor,other_fees_minor:o.fees_minor,delivery_by:null,warranty_months:o.warranty_months};\n  });\n  unique(job.offers);\n  const lowest=complete.length?Math.min(...complete.map(q=>q.total)):null;\n  const best=complete.filter(q=>q.total===lowest).map(q=>q.id).sort();\n  const checks=pending.filter(q=>lowest===null || q.total<=lowest).map(({id,missing})=>({id,missing}));\n  const status=checks.length?'CHECK_REQUIRED':best.length?'MATCH':'NO_MATCH';\n  const request={product_id:'item',currency:job.currency,condition:job.condition,as_of:job.as_of,\n    max_quote_age_minutes:job.max_age_minutes,min_warranty_months:job.min_warranty_months,\n    response_format:'compact',quotes};\n  const answer={status,scope:'CALLER_SUPPLIED_QUOTES',currency:job.currency,authorizes_purchase:false,\n    lowest_complete_total_minor:lowest,lowest_complete_quote_ids:best,response_format:'compact',checks};\n  return {request,answer,decision:answer,eligible:true};\n}\nfunction score(job) {\n  exact(job,'purpose settled');\n  list(job.settled,200);\n  const buckets=Array.from({length:10},()=>[]);\n  let sum=0;\n  const forecasts=job.settled.map((row,i)=>{\n    exact(row,'id p_up outcome');\n    const {p_up:p,outcome:y}=row;\n    requireThat(Number.isFinite(p) && p>=0 && p<=1 && (y===0 || y===1),'CHECK_SETTLED_BINARY');\n    let b=0; while(b<9 && p>=(b+1)/10) b++;\n    buckets[b].push([p,y]);\n    sum+=(p-y)*(p-y);\n    return {id:'f'+(i+1),p_up:p,outcome:y};\n  });\n  unique(job.settled);\n  const n=forecasts.length;\n  const bins=buckets.flatMap((a,index)=>a.length?[{index,count:a.length,\n    mean_p_up:a.reduce((s,[p])=>s+p,0)/a.length,observed_up_rate:a.reduce((s,[,y])=>s+y,0)/a.length}]:[]);\n  const answer={sample_size:n,mean_brier:sum/n,baseline_brier:0.25,adjusted_mean_brier:null,\n    bins,checkpoint:n<30?'BELOW_30':'REACHED_30',candidate:null};\n  return {request:{forecasts},answer,decision:{status:'DESCRIPTIVE_ONLY',...answer},eligible:true};\n}\nfunction prepare(task,job) {\n  requireThat(Object.hasOwn(tools,task),'UNKNOWN_TASK');\n  requireThat(['example','replay','job'].includes(job?.purpose),'CHECK_PURPOSE');\n  const p=({batch,buyer,score})[task](job);\n  return {...p,task,purpose:job.purpose,eligible:p.eligible && job.purpose==='job'};\n}\nfunction same(want, got) {\n  if (want===got) return true;\n  if (typeof want==='number') return Number.isFinite(got) && !Number.isInteger(want) && Math.abs(want-got)<1e-12;\n  if (!want || typeof want!=='object' || !got || typeof got!=='object') return false;\n  const keys=Object.keys(want);\n  return Array.isArray(want)===Array.isArray(got) && keys.length===Object.keys(got).length &&\n    keys.every(k=>Object.hasOwn(got,k) && same(want[k],got[k]));\n}\nfunction finish(p,reply=undefined) {\n  const checked=reply!==undefined;\n  if(checked) {\n    requireThat(p.eligible,'NO_EXTERNAL_CALL');\n    if(p.task==='score') {\n      requireThat(typeof reply?.scope==='string' && reply.scope.startsWith('Descriptive scores cover only the settled past cases'),'CHECK_SCOPE');\n      const {scope,...rest}=reply;\n      reply=rest;\n    }\n    requireThat(same(p.answer,reply),'DISAGREEMENT');\n  }\n  return {version:1,tool:tools[p.task][0],purpose:p.purpose,check:checked?'AGREED':'LOCAL_ONLY',\n    external_calls:checked?1:0,action_authorized:false,result:p.decision};\n}\n\nconst items=$input.all(); requireThat(items.length===1,\"ONE_JOB_REQUIRED\");\nconst p=prepare(\"batch\",items[0].json);\nreturn [{json:finish(p)}];"
+      }
+    }
+  ],
+  "connections": {
+    "One job": {
+      "main": [
+        [
+          {
+            "node": "Local check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

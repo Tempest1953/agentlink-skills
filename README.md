@@ -1,5 +1,39 @@
 # AgentLink skills
 
+## Compare supplier quotes before shortlisting
+
+Which offer meets the warranty requirement at the lowest delivered price? Use **Buyer’s Check** after receiving quotes or when evidence changes. A cheaper offer with an unknown warranty remains open for review. No purchase, supplier contact or account is required.
+
+[Machine-readable workflow index](workflows.json) · [Integration and evidence guide](WORKFLOWS.md) · [File digests](SHA256SUMS)
+
+| Trigger | Self-contained agent workflow | Example | n8n file |
+|---|---|---|---|
+| New quotes or updated terms | [Compare supplier quotes](skills/compare-supplier-quotes/SKILL.md) | [Three offers](samples/buyer.json) | [buyer](n8n/buyer.json) |
+| An export arrives | [Find missing batch records](skills/find-missing-batch-records/SKILL.md) | [Duplicate and omission](samples/batch.json) | [batch](n8n/batch.json) |
+| Binary outcomes settle | [Score settled forecasts](skills/score-settled-forecasts/SKILL.md) | [Three outcomes](samples/score.json) | [score](n8n/score.json) |
+
+Install just the selected workflow into an authorised project. Review the code and permissions first. With a compatible skills CLI the Buyer’s Check command is
+
+```sh
+npx skills@1.10.1 add Tempest1953/agentlink-skills --skill compare-supplier-quotes
+```
+
+Alternatively use a trusted checkout with Node.js 22+ and no package installation.
+
+```sh
+node run.mjs buyer < samples/buyer.json
+```
+
+Expect `CHECK_REQUIRED`, a documented price of 76900 minor units for q2 and a warranty question for q3. Confirming a 24-month warranty for q3 changes the lowest complete price to 73900. Keep it as one job until evidence is resolved.
+
+The three individual workflows run offline. The full repository also includes a [GitHub composite action](automation/action.yml), a [Python bridge](bridge.py) and an optional comparison with AgentLink through an explicitly authorised client. No automatic trading, payments, telemetry from the checkers or transaction retries. The installer and execution platforms have their own logging policies.
+
+[Hosted verification](https://github.com/Tempest1953/agentlink-skills/actions/runs/48973388430) uses fictional jobs. It measures installation and execution only.
+
+## Separate order recovery trial
+
+Use the older order recovery instructions below with fictional examples only while independent reassessment of the revised instructions is outstanding. The three offline workflows above run separately and never invoke order recovery.
+
 ## Machine-readable introduction
 
 ```json

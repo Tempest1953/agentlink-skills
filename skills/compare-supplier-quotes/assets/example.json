@@ -1,0 +1,47 @@
+{
+  "purpose": "example",
+  "item": "example-laptop",
+  "currency": "GBP",
+  "as_of": "2026-12-12T08:00:00Z",
+  "max_age_minutes": 60,
+  "min_warranty_months": 24,
+  "offers": [
+    {
+      "id": "A",
+      "item": "example-laptop",
+      "currency": "GBP",
+      "observed_at": "2026-12-12T07:55:00Z",
+      "in_stock": true,
+      "price_minor": 74900,
+      "delivery_minor": 3000,
+      "fees_minor": 0,
+      "warranty_months": 24,
+      "condition": "new"
+    },
+    {
+      "id": "B",
+      "item": "example-laptop",
+      "currency": "GBP",
+      "observed_at": "2026-12-12T07:55:00Z",
+      "in_stock": true,
+      "price_minor": 76900,
+      "delivery_minor": 0,
+      "fees_minor": 0,
+      "warranty_months": 24,
+      "condition": "new"
+    },
+    {
+      "id": "C",
+      "item": "example-laptop",
+      "currency": "GBP",
+      "observed_at": "2026-12-12T07:55:00Z",
+      "in_stock": true,
+      "price_minor": 73900,
+      "delivery_minor": 0,
+      "fees_minor": 0,
+      "warranty_months": null,
+      "condition": "new"
+    }
+  ],
+  "condition": "new"
+}
