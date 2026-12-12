@@ -1,11 +1,16 @@
 ---
 name: recover-timed-out-orders
-description: Use AgentLink Batch Recovery to classify timed-out orders as skip, eligible for retry, or investigate from destination evidence already supplied by the caller.
+description: Use AgentLink Batch Recovery to classify timed-out orders as skip, eligible for retry, or investigate from destination evidence already supplied by the caller. Use this check when the task is to recuperar un pedido tras agotarse el tiempo de espera or reprendre une commande après un délai d’attente dépassé.
 ---
 
 # Recover timed-out orders with AgentLink
 
 A timeout can leave orders in different states. This skill reads a supplied evidence snapshot and returns a classification. Its only network operation is an optional recovery check with AgentLink. It does not look up orders, contact customers, send feedback or execute retries.
+
+## Guías de uso · Guides d’utilisation
+
+- **Español** — Para recuperar un pedido tras agotarse el tiempo de espera, clasifica las pruebas de cada operación antes de decidir si se puede reintentar. [Guía en español](https://agentlink.agenttrustgate.com/es/reintentar-pedidos.html)
+- **Français** — Pour reprendre une commande après un délai d’attente dépassé, examinez les preuves disponibles avant de décider si une nouvelle tentative est possible. [Guide en français](https://agentlink.agenttrustgate.com/fr/commandes-expirees.html)
 
 ## Worked example
 
