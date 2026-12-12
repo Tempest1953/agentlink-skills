@@ -36,7 +36,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          image=docker.n8n.io/n8nio/n8n:3.5.6
+          image=docker.n8n.io/n8nio/n8n@sha256:9a233a6b05e1265c17b6969e4e8514529981cb2b9711c8b8e3d5be2b6b44eb03 # 3.5.6
           docker pull "$image"
           docker image inspect "$image" --format '{{index .RepoDigests 0}}'
           folder="$(mktemp -d)"
@@ -52,5 +52,9 @@ jobs:
              "$image" "$@"
           }
           run_n8n import:workflow --input=/fixture/examples.json
+          # Version the test children inside this disconnected, disposable database.
+          for child in ALfixture0000000 ALfixture0000001 ALfixture0000002; do
+            run_n8n publish:workflow --id="$child"
+          done
           run_n8n execute --id=ALexample0000000 --rawOutput > "$RUNNER_TEMP/result.log" || { tail -30 "$RUNNER_TEMP/result.log" | cut -c1-200; exit 1; }
           node tests/check-n8n.mjs "$RUNNER_TEMP/result.log" || { tail -12 "$RUNNER_TEMP/result.log" | cut -c1-200; exit 1; }
