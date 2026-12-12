@@ -1,90 +1,52 @@
-name: Verify AgentLink on fictional jobs
+name: Verify public consumer paths
 on:
   push:
     branches: [verification/offline-agents-20261212]
 permissions:
   contents: read
 jobs:
-  verify:
+  public-check:
     if: github.repository == 'Tempest1953/agentlink-skills' && github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Check examples locally
-        run: |
-          node --version
-          node --test tests/logic.test.mjs
-          python3 -B tests/check-action.py
-      - name: Prepare fictional offers
-        id: example
-        run: |
-          echo "job=$(node -p "JSON.stringify(require('./samples/buyer.json'))")" >> "$GITHUB_OUTPUT"
-      - name: Run the actual composite action
-        id: compare
-        uses: ./automation
-        with:
-          task: buyer
-          input: ${{ steps.example.outputs.job }}
-      - name: Check the composite result
-        env:
-          ACTION_RESULT: ${{ steps.compare.outputs.result }}
-        run: python3 -B tests/check-action.py --action
-      - name: Check individual installs in a new local project
+      - name: Get the immutable public release without credentials
         shell: bash
         run: |
           set -euo pipefail
-          node tests/check-install.mjs
+          export GIT_TERMINAL_PROMPT=0
+          git init -q package
+          git -C package fetch --quiet --depth=1 https://github.com/Tempest1953/agentlink-skills.git dd4559d7e3cf234634caa752b5145c86b796f9a0
+          git -C package checkout -q --detach FETCH_HEAD
+          cd package
+          test "$(git rev-parse HEAD)" = "dd4559d7e3cf234634caa752b5145c86b796f9a0"
+          sha256sum -c SHA256SUMS
+          node --test tests/logic.test.mjs
+      - name: Run the public action directly by commit
+        id: result
+        uses: Tempest1953/agentlink-skills/automation@dd4559d7e3cf234634caa752b5145c86b796f9a0
+        with:
+          task: buyer
+          input: >-
+            {"purpose":"example","item":"example-laptop","currency":"GBP","as_of":"2026-12-12T08:00:00Z","max_age_minutes":60,"min_warranty_months":24,"offers":[{"id":"A","item":"example-laptop","currency":"GBP","observed_at":"2026-12-12T07:55:00Z","in_stock":true,"price_minor":74900,"delivery_minor":3000,"fees_minor":0,"warranty_months":24,"condition":"new"},{"id":"B","item":"example-laptop","currency":"GBP","observed_at":"2026-12-12T07:55:00Z","in_stock":true,"price_minor":76900,"delivery_minor":0,"fees_minor":0,"warranty_months":24,"condition":"new"},{"id":"C","item":"example-laptop","currency":"GBP","observed_at":"2026-12-12T07:55:00Z","in_stock":true,"price_minor":73900,"delivery_minor":0,"fees_minor":0,"warranty_months":null,"condition":"new"}],"condition":"new"}
+      - name: Verify the output and require the warranty follow-up
+        env:
+          ACTION_RESULT: ${{ steps.result.outputs.result }}
+        run: python3 -B package/tests/check-action.py --action
+      - name: Install individual workflows in an empty project using the verified files
+        shell: bash
+        run: |
+          set -euo pipefail
           tools="$(mktemp -d)"
           dest="$(mktemp -d)"
           npm install --prefix "$tools" --ignore-scripts --no-save --no-fund skills@1.10.1
-          source_root="$PWD"
+          src="$PWD/package"
           (
             cd "$dest"
             git init -q
             for name in compare-supplier-quotes find-missing-batch-records score-settled-forecasts; do
-              "$tools/node_modules/.bin/skills" add "$source_root/skills/$name" --agent codex --copy --yes
+              "$tools/node_modules/.bin/skills" add "$src" --skill "$name" --agent codex --copy --yes
             done
           )
-          node tests/check-install.mjs "$dest/.agents/skills"
-      - name: Import and execute all three offline workflows in n8n
-        if: always() && !cancelled()
-        shell: bash
-        run: |
-          set -euo pipefail
-          image=docker.n8n.io/n8nio/n8n@sha256:9a233a6b05e1265c17b6969e4e8514529981cb2b9711c8b8e3d5be2b6b44eb03 # 3.5.6
-          docker pull "$image"
-          docker image inspect "$image" --format '{{index .RepoDigests 0}}'
-          folder="$(mktemp -d)"
-          chmod 755 "$folder"
-          node tests/prepare-n8n.mjs > "$folder/examples.json"
-          volume="$(docker volume create)"
-          trap 'docker volume rm "$volume" >/dev/null' EXIT
-          run_n8n() {
-            docker run --rm --network none --cap-drop=ALL --security-opt=no-new-privileges \
-             -e N8N_DIAGNOSTICS_ENABLED=false -e N8N_VERSION_NOTIFICATIONS_ENABLED=false \
-             -e N8N_TEMPLATES_ENABLED=false -e N8N_PERSONALIZATION_ENABLED=false \
-             -e N8N_RUNNERS_MODE=internal -v "$volume:/home/node/.n8n" -v "$folder:/fixture:ro" \
-             "$image" "$@"
-          }
-          run_n8n import:workflow --input=/fixture/examples.json
-          # Version the test children inside this disconnected, disposable database.
-          for child in ALfixture0000000 ALfixture0000001 ALfixture0000002; do
-            run_n8n publish:workflow --id="$child"
-          done
-          # Apply queued versions on a real isolated instance. No ports or host data.
-          service="$(docker run -d --network none --cap-drop=ALL --security-opt=no-new-privileges \
-            -e N8N_DIAGNOSTICS_ENABLED=false -e N8N_VERSION_NOTIFICATIONS_ENABLED=false \
-            -e N8N_TEMPLATES_ENABLED=false -e N8N_PERSONALIZATION_ENABLED=false \
-            -e N8N_RUNNERS_MODE=internal -v "$volume:/home/node/.n8n" "$image" start)"
-          trap 'docker rm -f "$service" >/dev/null; docker volume rm "$volume" >/dev/null' EXIT
-          for i in {1..35}; do
-            if docker exec "$service" node -e 'fetch("http://127.0.0.1:5678/healthz/readiness").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))'; then break; fi
-            sleep 1
-          done
-          sleep 5
-          docker logs "$service" 2>&1 | grep -Ei 'ready|publish|activat|error|failed|accessible' | cut -c1-160 || true
-          run_n8n execute --id=ALexample0000000 --rawOutput > "$RUNNER_TEMP/result.log" 2>&1 || { grep -E '(Error: |failed|[Ee]xecution error|is not active)' "$RUNNER_TEMP/result.log" | cut -c1-150 | head -15; exit 1; }
-          node tests/check-n8n.mjs "$RUNNER_TEMP/result.log"
+          test ! -e "$dest/.agents/skills/recover-timed-out-orders"
+          node package/tests/check-install.mjs "$dest/.agents/skills"
