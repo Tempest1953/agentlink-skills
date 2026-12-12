@@ -32,7 +32,25 @@ jobs:
         env:
           ACTION_RESULT: ${{ steps.compare.outputs.result }}
         run: python3 -B tests/check-action.py --action
-      - name: Import and execute all three n8n sub-workflows with no network
+      - name: Check individual installs in a new local project
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tests/check-install.mjs
+          tools="$(mktemp -d)"
+          dest="$(mktemp -d)"
+          npm install --prefix "$tools" --ignore-scripts --no-save --no-fund skills@1.10.1
+          source_root="$PWD"
+          (
+            cd "$dest"
+            git init -q
+            for name in compare-supplier-quotes find-missing-batch-records score-settled-forecasts; do
+              "$tools/node_modules/.bin/skills" add "$source_root/skills/$name" --agent codex --copy --yes
+            done
+          )
+          node tests/check-install.mjs "$dest/.agents/skills"
+      - name: Import and execute all three offline workflows in n8n
+        if: always() && !cancelled()
         shell: bash
         run: |
           set -euo pipefail
@@ -56,5 +74,17 @@ jobs:
           for child in ALfixture0000000 ALfixture0000001 ALfixture0000002; do
             run_n8n publish:workflow --id="$child"
           done
-          run_n8n execute --id=ALexample0000000 --rawOutput > "$RUNNER_TEMP/result.log" || { tail -30 "$RUNNER_TEMP/result.log" | cut -c1-200; exit 1; }
-          node tests/check-n8n.mjs "$RUNNER_TEMP/result.log" || { tail -12 "$RUNNER_TEMP/result.log" | cut -c1-200; exit 1; }
+          # Apply queued versions on a real isolated instance. No ports or host data.
+          service="$(docker run -d --network none --cap-drop=ALL --security-opt=no-new-privileges \
+            -e N8N_DIAGNOSTICS_ENABLED=false -e N8N_VERSION_NOTIFICATIONS_ENABLED=false \
+            -e N8N_TEMPLATES_ENABLED=false -e N8N_PERSONALIZATION_ENABLED=false \
+            -e N8N_RUNNERS_MODE=internal -v "$volume:/home/node/.n8n" "$image" start)"
+          trap 'docker rm -f "$service" >/dev/null; docker volume rm "$volume" >/dev/null' EXIT
+          for i in {1..35}; do
+            if docker exec "$service" node -e 'fetch("http://127.0.0.1:5678/healthz/readiness").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))'; then break; fi
+            sleep 1
+          done
+          sleep 5
+          docker logs "$service" 2>&1 | grep -Ei 'ready|publish|activat|error|failed|accessible' | cut -c1-160 || true
+          run_n8n execute --id=ALexample0000000 --rawOutput > "$RUNNER_TEMP/result.log" 2>&1 || { grep -E '(Error: |failed|[Ee]xecution error|is not active)' "$RUNNER_TEMP/result.log" | cut -c1-150 | head -15; exit 1; }
+          node tests/check-n8n.mjs "$RUNNER_TEMP/result.log"

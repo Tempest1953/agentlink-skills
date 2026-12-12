@@ -38,7 +38,9 @@
         "CHECK_REQUIRED",
         "UNVERIFIED"
       ],
-      "follow_up": "Return the missing fields to the calling process. Re-evaluate on new evidence. Never purchase."
+      "follow_up": "Return the missing fields to the calling process. Re-evaluate on new evidence. Never purchase.",
+      "skill": "compare-supplier-quotes",
+      "offline_install_path": "skills/compare-supplier-quotes"
     },
     {
       "task": "batch",
@@ -66,7 +68,9 @@
         "DRIFT",
         "UNVERIFIED"
       ],
-      "follow_up": "Inspect the source evidence. Never resubmit records on the strength of this check."
+      "follow_up": "Inspect the source evidence. Never resubmit records on the strength of this check.",
+      "skill": "find-missing-batch-records",
+      "offline_install_path": "skills/find-missing-batch-records"
     },
     {
       "task": "score",
@@ -90,7 +94,9 @@
       "stop_states": [
         "UNVERIFIED"
       ],
-      "follow_up": "Report coverage and descriptive scores only. Do not issue a forecast or trade."
+      "follow_up": "Report coverage and descriptive scores only. Do not issue a forecast or trade.",
+      "skill": "score-settled-forecasts",
+      "offline_install_path": "skills/score-settled-forecasts"
     }
   ],
   "requires": "Node.js 22+ for CLI, or an existing n8n environment for offline workflows",
