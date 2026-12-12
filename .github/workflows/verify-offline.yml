@@ -49,4 +49,5 @@ jobs:
             done
           )
           test ! -e "$dest/.agents/skills/recover-timed-out-orders"
-          node package/tests/check-install.mjs "$dest/.agents/skills"
+          cd "$src"
+          node tests/check-install.mjs "$dest/.agents/skills"
