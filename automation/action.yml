@@ -1,0 +1,26 @@
+name: AgentLink offline review
+description: Compare a batch or offers, or score settled events. No remote requests.
+inputs:
+  task:
+    required: true
+    description: batch, buyer or score
+  input:
+    required: true
+    description: One non-sensitive job as JSON. Never pass secrets.
+outputs:
+  result:
+    description: Structured review JSON, no instruction to write
+    value: ${{ steps.review.outputs.result }}
+runs:
+  using: composite
+  steps:
+    - id: review
+      shell: bash
+      env:
+        REVIEW_TASK: ${{ inputs.task }}
+        REVIEW_INPUT: ${{ inputs.input }}
+      run: |
+        set -euo pipefail
+        case "$REVIEW_TASK" in batch|buyer|score) ;; *) exit 2 ;; esac
+        answer="$(printf '%s' "$REVIEW_INPUT" | node "$GITHUB_ACTION_PATH/../run.mjs" "$REVIEW_TASK")"
+        printf 'result=%s\n' "$answer" >> "$GITHUB_OUTPUT"

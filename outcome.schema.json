@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title":"Optional redacted workflow outcome, an operator report only",
+  "type":"object","additionalProperties":false,
+  "required":["tool","purpose","operator_alias","job_nonce","day_utc","status","use","total_calls","successful_al_calls","same_verified_result","free_cost_micro_usd","workflow_cost_micro_usd","five_cent_policy"],
+  "properties":{
+    "tool":{"enum":["verify_batch_handoff","check_buyer_offers","check_forecast_calibration"]},
+    "purpose":{"enum":["example","replay","job"]},
+    "operator_alias":{"description":"Optional random alias, stable across jobs only with permission.","type":["string","null"],"pattern":"^[a-f0-9]{32}$"},
+    "job_nonce":{"description":"Random per job. Retain for retries and later evidence on same job.","type":"string","pattern":"^[a-f0-9]{32}$"},
+    "day_utc":{"type":"string","format":"date"},
+    "status":{"enum":["finished","waiting","failed","unknown"]},
+    "use":{"enum":["offline","server","unknown"]},
+    "total_calls":{"type":["integer","null"],"minimum":0},
+    "successful_al_calls":{"type":["integer","null"],"minimum":0},
+    "same_verified_result":{"type":["boolean","null"]},
+    "free_cost_micro_usd":{"type":["integer","null"],"minimum":0},
+    "workflow_cost_micro_usd":{"type":["integer","null"],"minimum":0},
+    "five_cent_policy":{"enum":["unknown","free_only","approval_needed","within_policy"]}
+  },
+  "allOf":[
+    {"if":{"properties":{"use":{"const":"offline"}}},"then":{"properties":{"successful_al_calls":{"const":0}}}},
+    {"if":{"properties":{"purpose":{"enum":["replay","example"]}}},"then":{"properties":{"five_cent_policy":{"const":"unknown"}}}}
+  ]
+}
