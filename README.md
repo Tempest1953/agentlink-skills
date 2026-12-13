@@ -1,5 +1,13 @@
 # AgentLink skills
 
+## Choose a tool locally with AgentLink Gateway
+
+[Gateway route map](gateway.json) · Free local planning · English, Spanish and French job descriptions
+
+Look up one exact objective in `routes`. For example, `recover_timed_out_orders` points to `check_batch_recovery`. If the objective is missing, unknown or ambiguous, stop. The map covers 11 jobs and 10 existing public operations. Directory lookup is HTTP only.
+
+The JSON file contains routing data only. It runs no tools, sends no task data and collects no fees. No installation is needed. Check [file digests](SHA256SUMS) against a trusted revision before use. Treat each result as a plan. Verify the current schema, evidence, availability and operator permission separately before making any request. Never infer permission to retry an order.
+
 ## Compare supplier quotes before shortlisting
 
 Which offer meets the warranty requirement at the lowest delivered price? Use **Buyer’s Check** after receiving quotes or when evidence changes. A cheaper offer with an unknown warranty remains open for review. No purchase, supplier contact or account is required.
