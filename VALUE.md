@@ -60,8 +60,11 @@ Supply exactly `ticket` from the review, `proof_nonce` (stable random 16 bytes i
 | RESUBMISSION_STOPPED | Destination receipt showing the write already happened and a separate log showing the parent suppressed a repeat attempt. No estimated loss value. |
 | ERROR_CONFIRMED or GAP_CONFIRMED | Independent source confirms the discrepancy or missing fact raised by the review. |
 | RECOVERED | Reconciled export or selected fields after drift, or a previously uncertain write confirmed applied. Verify the complete recovery separately. |
+| PAIRED_SCORE | Check both predictions were recorded before settlement. Compare errors only on the same settled cases. |
 | NO_BENEFIT or INCONCLUSIVE | No gain or insufficient evidence. Retain neutral and adverse cases. |
 
 The first documented eligible buyer price or shipping reference is fixed. A missing or incomparable reference blocks an invoice comparison. A quote is never added to invoice totals. Summaries separate currencies, include negative differences and weight forecast errors by settled event count. These are operator-reported differences against alternatives. Causation, input truth, timing and independent ownership remain unverified. A ticket is neither a signature from AgentLink nor a receipt for a hosted service.
 
 The file holds a local secret, keyed references, revisions, receipt amounts, findings and scores. It is not encrypted by the adapter. Use protected storage and a local retention policy. No raw payloads or invoices are stored by the journal. It cannot detect a restored database or records submitted under invented references. Exclude examples, replays, internal jobs and duplicate deliveries from adoption evidence. No outcome is sent to AgentLink.
+
+The optional [standalone reporter](REPORT.md) requires a separate operator decision for each external job. The journal never calls it.

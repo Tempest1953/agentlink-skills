@@ -117,6 +117,7 @@ function settle(db,mac,body){
       (r.drift_seen && r.current_issues===0));
   }else if(outcome==='ERROR_CONFIRMED')ok(r.drift_seen);
   else if(outcome==='GAP_CONFIRMED')ok(r.missing_information_seen);
+  else if(outcome==='PAIRED_SCORE')ok(r.task==='score' && Number.isFinite(r.candidate_brier));
   else ok(['NO_BENEFIT','INCONCLUSIVE'].includes(outcome));
   ok(db.prepare('UPDATE reviews SET proof=?,outcome=?,delta=? WHERE ticket=? AND outcome IS NULL')
     .run(mac(['proof',proof_nonce]),outcome,delta,ticket).changes===1);

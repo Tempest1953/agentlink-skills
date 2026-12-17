@@ -151,7 +151,7 @@ test('all six machine guide cases reach the documented outcome, no network requi
   assert.equal(new Set(manifest.tasks.map(x=>x.task)).size,6);
   const {run}=setup(t);
   for(const [i,task] of manifest.tasks.entries()){
-    assert.equal(Object.keys(task.phrases).length,5);
+    assert.deepEqual(Object.keys(task.phrases),['en','fr','es','ja','pt-BR','de','it','zh-Hans','ko','hi']);
     const input=JSON.parse(readFileSync(task.example_job));
     const r=run(task.task,event(input,i+1));
     assert.equal(r.result.status,task.expected_result);

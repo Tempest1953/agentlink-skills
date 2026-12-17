@@ -43,7 +43,12 @@
         "fr": "Comparer les devis des fournisseurs",
         "es": "Comparar ofertas de proveedores",
         "ja": "仕入先の見積もりを比較する",
-        "pt-BR": "Comparar cotações de fornecedores"
+        "pt-BR": "Comparar cotações de fornecedores",
+        "de": "Lieferantenangebote vor dem Kauf vergleichen",
+        "it": "Confrontare i preventivi prima di acquistare",
+        "zh-Hans": "采购前比较供应商报价",
+        "ko": "구매 전 공급업체 견적 비교",
+        "hi": "खरीद से पहले आपूर्तिकर्ताओं के भाव की तुलना करें"
       },
       "example_job": "samples/buyer.json",
       "expected_result": "CHECK_REQUIRED",
@@ -62,7 +67,12 @@
         "fr": "Comparer les tarifs de livraison et les contraintes d’emballage",
         "es": "Comparar tarifas de envío y límites de embalaje",
         "ja": "配送料と梱包条件を比較する",
-        "pt-BR": "Comparar fretes e restrições de embalagem"
+        "pt-BR": "Comparar fretes e restrições de embalagem",
+        "de": "Versandkosten und Verpackungsgrenzen vergleichen",
+        "it": "Confrontare tariffe di spedizione e limiti di imballaggio",
+        "zh-Hans": "比较运费和包装限制",
+        "ko": "배송 요금 및 포장 제한 비교",
+        "hi": "ढुलाई की दरों और पैकिंग की सीमाओं की तुलना करें"
       },
       "example_job": "samples/shipping.json",
       "expected_result": "CANDIDATE",
@@ -81,7 +91,12 @@
         "fr": "Vérifier une commande après expiration du délai et éviter les doublons",
         "es": "Revisar un pedido tras agotar el tiempo de espera y evitar duplicados",
         "ja": "注文のタイムアウト後に重複処理を防ぐ",
-        "pt-BR": "Verificar um pedido após esgotar o tempo de espera e evitar duplicações"
+        "pt-BR": "Verificar um pedido após esgotar o tempo de espera e evitar duplicações",
+        "de": "Nach einer Zeitüberschreitung doppelte Bestellungen vermeiden",
+        "it": "Evitare ordini duplicati dopo un timeout",
+        "zh-Hans": "订单超时后防止重复提交",
+        "ko": "시간 초과 후 중복 주문 방지",
+        "hi": "समय सीमा बीतने पर दोबारा ऑर्डर देने से बचें"
       },
       "example_job": "samples/timeout.json",
       "expected_result": "OUTCOME_UNKNOWN",
@@ -100,7 +115,12 @@
         "fr": "Repérer les lignes manquantes ou en double",
         "es": "Detectar registros ausentes o duplicados",
         "ja": "一括処理で欠落や重複を検出する",
-        "pt-BR": "Detectar registros ausentes ou duplicados"
+        "pt-BR": "Detectar registros ausentes ou duplicados",
+        "de": "Fehlende oder doppelte Datensätze finden",
+        "it": "Trovare record mancanti o duplicati",
+        "zh-Hans": "查找缺失或重复的记录",
+        "ko": "누락 및 중복 기록 확인",
+        "hi": "गायब या दोहराए गए रिकॉर्ड खोजें"
       },
       "example_job": "samples/batch.json",
       "expected_result": "DRIFT",
@@ -119,7 +139,12 @@
         "fr": "Comparer les champs et les types des réponses API",
         "es": "Comparar campos y tipos en respuestas de API",
         "ja": "保存した API 応答の項目と型の変化を確認する",
-        "pt-BR": "Comparar campos e tipos de respostas de API"
+        "pt-BR": "Comparar campos e tipos de respostas de API",
+        "de": "Gespeicherte API-Antworten auf geänderte Felder prüfen",
+        "it": "Confrontare i campi delle risposte API salvate",
+        "zh-Hans": "检查已保存的 API 响应中发生变化的字段",
+        "ko": "저장된 API 응답의 필드 변경 확인",
+        "hi": "सहेजे गए API जवाबों में बदले हुए फ़ील्ड की जाँच करें"
       },
       "example_job": "samples/changes.json",
       "expected_result": "DRIFT",
@@ -138,7 +163,12 @@
         "fr": "Évaluer la calibration des prévisions et comparer les scores de Brier",
         "es": "Evaluar la calibración de pronósticos y comparar puntuaciones de Brier",
         "ja": "確率予測の較正を評価しブライアスコアを比較する",
-        "pt-BR": "Avaliar a calibração das previsões e comparar pontuações de Brier"
+        "pt-BR": "Avaliar a calibração das previsões e comparar pontuações de Brier",
+        "de": "Brier-Scores für abgeschlossene Prognosen vergleichen",
+        "it": "Confrontare i punteggi di Brier delle previsioni concluse",
+        "zh-Hans": "比较已知结果的预测的布里尔分数",
+        "ko": "결과가 확정된 예측의 브라이어 점수 비교",
+        "hi": "ज्ञात परिणामों वाले पूर्वानुमानों के ब्रायर स्कोर की तुलना करें"
       },
       "example_job": "samples/paired.json",
       "expected_result": "DESCRIPTIVE_ONLY",
@@ -149,5 +179,28 @@
         "<private-file>"
       ]
     }
-  ]
+  ],
+  "workflow_imports": {
+    "n8n": "n8n/review.json",
+    "node_red": "node-red/review.json",
+    "guide": "CONNECT.md",
+    "example": "samples/flow.json",
+    "local_only": true,
+    "auto_install": false,
+    "auto_run": false,
+    "history_in_parent": true,
+    "on_error": "HOLD"
+  },
+  "optional_report": {
+    "separate_from_check": true,
+    "default_enabled": false,
+    "operator_consent_per_job": true,
+    "external_jobs_only": true,
+    "sends_receipt": false,
+    "documentation": "REPORT.md",
+    "client": "report.mjs",
+    "closes": "2027-01-16T08:00:00.000Z",
+    "automatic_retry": false,
+    "adoption_credit": 0
+  }
 }

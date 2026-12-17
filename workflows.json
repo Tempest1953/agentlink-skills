@@ -213,5 +213,16 @@
       "examples/self-test.mjs"
     ],
     "sends_outcomes": false
+  },
+  "review_imports": {
+    "n8n": "n8n/review.json",
+    "node_red": "node-red/review.json",
+    "guide": "CONNECT.md",
+    "example": "samples/flow.json",
+    "local_only": true,
+    "auto_install": false,
+    "auto_run": false,
+    "history_in_parent": true,
+    "on_error": "HOLD"
   }
 }

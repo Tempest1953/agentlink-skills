@@ -1,6 +1,8 @@
 # AgentLink skills
 
-[Offline second opinion](VALUE.md) · [Six tasks in five languages](second-opinion.json) · [Private value receipts](VALUE.md#keep-an-optional-outcome-receipt)
+[Offline second opinion](VALUE.md) · [Six tasks in ten languages](second-opinion.json) · [Private value receipts](VALUE.md#keep-an-optional-outcome-receipt)
+
+[n8n template](n8n/review.json) · [Node-RED subflow](node-red/review.json) · [Connect a workflow](CONNECT.md) · [Separate voluntary reports](REPORT.md)
 
 ## Check the job before taking action
 

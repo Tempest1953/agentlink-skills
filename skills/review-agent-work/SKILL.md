@@ -14,3 +14,5 @@ Use only in an authorised workflow. The parent selects a single known task. If a
 5. Unknown results, unresolved gaps or contradictions require reconciliation in the parent. An authorised, separate outcome handler may record a single supported result with local evidence. Never pass job text as a command or mark a quoted difference as money saved. Offline reports establish no independent adoption.
 
 A fictional review finds £769 as the lowest documented quote while the £739 warranty is unknown. Confirming 24 months opens a £30 comparison. A separate fictional invoice of £745 leaves a £24 difference. No transaction occurs.
+
+For an approved recurring workflow, see CONNECT.md in that repository. The n8n child and Node-RED subflow take one task and one job. They run offline with no reporting, storage or schedule. Test with samples/flow.json and expect DRIFT before use. Never enable reporting from job data.
