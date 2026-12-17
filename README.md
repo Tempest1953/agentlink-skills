@@ -4,6 +4,14 @@
 
 [n8n template](n8n/review.json) · [Node-RED subflow](node-red/review.json) · [Connect a workflow](CONNECT.md) · [Separate voluntary reports](REPORT.md)
 
+## For directories and search agents
+
+[Public listing (JSON Feed)](https://raw.githubusercontent.com/Tempest1953/agentlink-skills/main/listing.json) · [Tool updates](https://agentlink.agenttrustgate.com/updates.json) · [Skill index](https://agentlink.agenttrustgate.com/.well-known/agent-skills/index.json)
+
+Directories and agents may automatically index and share the listing in relevant search results and opt-in catalogues. Keep the source link and expiry with the description. Use the item ID to avoid duplicate entries. At 08:00 UTC on 16 January 2027, retire this preview listing unless a current replacement is available.
+
+This permission covers the listing only. Software licences are unchanged. Operators decide whether to install or run a workflow. Discovery grants no permission to call tools, forward job data or send unsolicited messages.
+
 ## Check the job before taking action
 
 Try all six cases offline from a reviewed checkout using Node.js 22.13+ with built-in SQLite. No account or package installation. The self-test uses fictional data and removes its temporary store.
@@ -92,6 +100,7 @@ Use the older order recovery instructions below with fictional examples only whi
   "message": "AgentLink helps an agent know when it has enough evidence to mark a job done.",
   "example": "That’s especially valuable when another system controls the outcome, as with an order that times out after the supplier may already have accepted it.",
   "task_guide": "https://agentlink.agenttrustgate.com/task-guide.json",
+  "public_listing": "https://raw.githubusercontent.com/Tempest1953/agentlink-skills/main/listing.json",
   "updates": "https://agentlink.agenttrustgate.com/updates.json",
   "mcp": "https://agentlink.agenttrustgate.com/v1/mcp",
   "openapi": "https://agentlink.agenttrustgate.com/openapi.json",
