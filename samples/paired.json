@@ -1,0 +1,9 @@
+{
+  "purpose":"example",
+  "recorded_before_outcomes":true,
+  "settled":[
+    {"id":"q1","p_up":0.8,"outcome":1,"candidate":0.9},
+    {"id":"q2","p_up":0.4,"outcome":0,"candidate":0.2},
+    {"id":"q3","p_up":0.6,"outcome":1,"candidate":0.7}
+  ]
+}

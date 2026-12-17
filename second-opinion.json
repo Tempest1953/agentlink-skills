@@ -1,0 +1,153 @@
+{
+  "name": "AgentLink second opinion",
+  "mode": "offline",
+  "operator_opt_in_required": true,
+  "network_required": false,
+  "sends_job_data": false,
+  "authorizes_actions": false,
+  "automatic_retry": false,
+  "billing_enabled": false,
+  "adoption_credit": 0,
+  "executes_hosted_tools": false,
+  "price_usd": 0,
+  "telemetry": false,
+  "scheduler": null,
+  "requires": "Node.js 22.13+ with built-in SQLite, full reviewed checkout",
+  "instructions": "VALUE.md",
+  "self_test": {
+    "argv": [
+      "node",
+      "examples/self-test.mjs"
+    ],
+    "expect": {
+      "checks": "PASS",
+      "simulation": true,
+      "external_calls": 0,
+      "adoption_credit": 0
+    }
+  },
+  "sample_envelope": "samples/buyer-event.json",
+  "on_failure": "HOLD",
+  "on_ambiguity": "HOLD",
+  "duplicate": "SKIP",
+  "revisit": "New distinct job or changed evidence. Reuse the job nonce for updates. Never repeat a transaction.",
+  "storage": "local operator-controlled file, separate per purpose",
+  "result_evidence": "operator_reported_only",
+  "unknown_or_unresolved": "stop and reconcile",
+  "tasks": [
+    {
+      "task": "buyer",
+      "trigger": "comparable_offers_or_new_terms",
+      "phrases": {
+        "en": "Compare supplier quotes before buying",
+        "fr": "Comparer les devis des fournisseurs",
+        "es": "Comparar ofertas de proveedores",
+        "ja": "仕入先の見積もりを比較する",
+        "pt-BR": "Comparar cotações de fornecedores"
+      },
+      "example_job": "samples/buyer.json",
+      "expected_result": "CHECK_REQUIRED",
+      "argv": [
+        "node",
+        "value.mjs",
+        "buyer",
+        "<private-file>"
+      ]
+    },
+    {
+      "task": "shipping",
+      "trigger": "same_shipment_rates_or_packing_changed",
+      "phrases": {
+        "en": "Compare shipping quotes and packing constraints before buying a label",
+        "fr": "Comparer les tarifs de livraison et les contraintes d’emballage",
+        "es": "Comparar tarifas de envío y límites de embalaje",
+        "ja": "配送料と梱包条件を比較する",
+        "pt-BR": "Comparar fretes e restrições de embalagem"
+      },
+      "example_job": "samples/shipping.json",
+      "expected_result": "CANDIDATE",
+      "argv": [
+        "node",
+        "value.mjs",
+        "shipping",
+        "<private-file>"
+      ]
+    },
+    {
+      "task": "timeout",
+      "trigger": "uncertain_write_or_new_destination_receipt",
+      "phrases": {
+        "en": "Check a timed-out order and prevent duplicate writes",
+        "fr": "Vérifier une commande après expiration du délai et éviter les doublons",
+        "es": "Revisar un pedido tras agotar el tiempo de espera y evitar duplicados",
+        "ja": "注文のタイムアウト後に重複処理を防ぐ",
+        "pt-BR": "Verificar um pedido após esgotar o tempo de espera e evitar duplicações"
+      },
+      "example_job": "samples/timeout.json",
+      "expected_result": "OUTCOME_UNKNOWN",
+      "argv": [
+        "node",
+        "value.mjs",
+        "timeout",
+        "<private-file>"
+      ]
+    },
+    {
+      "task": "batch",
+      "trigger": "completed_export_or_correction",
+      "phrases": {
+        "en": "Find missing or duplicate records in a batch",
+        "fr": "Repérer les lignes manquantes ou en double",
+        "es": "Detectar registros ausentes o duplicados",
+        "ja": "一括処理で欠落や重複を検出する",
+        "pt-BR": "Detectar registros ausentes ou duplicados"
+      },
+      "example_job": "samples/batch.json",
+      "expected_result": "DRIFT",
+      "argv": [
+        "node",
+        "value.mjs",
+        "batch",
+        "<private-file>"
+      ]
+    },
+    {
+      "task": "changes",
+      "trigger": "comparable_saved_fields_changed",
+      "phrases": {
+        "en": "Compare saved API replies for missing fields and changed types",
+        "fr": "Comparer les champs et les types des réponses API",
+        "es": "Comparar campos y tipos en respuestas de API",
+        "ja": "保存した API 応答の項目と型の変化を確認する",
+        "pt-BR": "Comparar campos e tipos de respostas de API"
+      },
+      "example_job": "samples/changes.json",
+      "expected_result": "DRIFT",
+      "argv": [
+        "node",
+        "value.mjs",
+        "changes",
+        "<private-file>"
+      ]
+    },
+    {
+      "task": "score",
+      "trigger": "disjoint_binary_outcomes_settled",
+      "phrases": {
+        "en": "Score forecast calibration and compare paired Brier scores",
+        "fr": "Évaluer la calibration des prévisions et comparer les scores de Brier",
+        "es": "Evaluar la calibración de pronósticos y comparar puntuaciones de Brier",
+        "ja": "確率予測の較正を評価しブライアスコアを比較する",
+        "pt-BR": "Avaliar a calibração das previsões e comparar pontuações de Brier"
+      },
+      "example_job": "samples/paired.json",
+      "expected_result": "DESCRIPTIVE_ONLY",
+      "argv": [
+        "node",
+        "value.mjs",
+        "score",
+        "<private-file>"
+      ]
+    }
+  ]
+}

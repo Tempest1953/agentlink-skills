@@ -67,4 +67,6 @@ The database retains keyed digests, revision numbers and processing states, plus
 
 ## Measure value without tracking
 
+For a new workflow needing private receipts, [select the offline journal](VALUE.md) before first use. It has a separate store and a six-task self-test. Keep existing jobs in their original adapter. Never use another store to bypass a hold.
+
 Record outcomes only with permission. Exclude demonstrations, tests, duplicate deliveries and updates to the same job from repeat use. Count a return only when a separately confirmed operator completes a distinct new job. A directory read, a download or an offline run cannot establish hosted adoption. Discovery-only requests are not successful business-tool calls. The optional [local outcome format](outcome.schema.json) sends nothing automatically.

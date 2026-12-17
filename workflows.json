@@ -201,5 +201,17 @@
     "same_job_changed": "EVIDENCE_UPDATE",
     "skip": "DUPLICATE",
     "on_unverified": "HOLD"
+  },
+  "offline_second_opinion": {
+    "manifest": "second-opinion.json",
+    "guide": "VALUE.md",
+    "requires_full_checkout": true,
+    "automatic_registration": false,
+    "skill": "skills/review-agent-work/SKILL.md",
+    "self_test": [
+      "node",
+      "examples/self-test.mjs"
+    ],
+    "sends_outcomes": false
   }
 }

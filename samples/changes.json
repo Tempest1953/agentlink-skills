@@ -1,0 +1,6 @@
+{
+  "purpose": "example",
+  "required": ["result", "count", "unit"],
+  "before": {"result":"hold","count":12,"unit":"kg"},
+  "after": {"result":"ready","count":"12"}
+}

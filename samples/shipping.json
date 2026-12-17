@@ -1,0 +1,81 @@
+{
+  "purpose": "example",
+  "currency": "USD",
+  "as_of": 1797087600,
+  "deadline": 1797260400,
+  "same_shipment": true,
+  "can_combine": true,
+  "items": [
+    {
+      "length_mm": 75,
+      "width_mm": 150,
+      "height_mm": 20,
+      "weight_g": 29,
+      "turn": true
+    },
+    {
+      "length_mm": 100,
+      "width_mm": 50,
+      "height_mm": 20,
+      "weight_g": 29,
+      "turn": true
+    },
+    {
+      "length_mm": 150,
+      "width_mm": 150,
+      "height_mm": 20,
+      "weight_g": 29,
+      "turn": true
+    },
+    {
+      "length_mm": 150,
+      "width_mm": 100,
+      "height_mm": 20,
+      "weight_g": 29,
+      "turn": true
+    },
+    {
+      "length_mm": 75,
+      "width_mm": 100,
+      "height_mm": 20,
+      "weight_g": 29,
+      "turn": true
+    },
+    {
+      "length_mm": 125,
+      "width_mm": 100,
+      "height_mm": 20,
+      "weight_g": 29,
+      "turn": true
+    }
+  ],
+  "current": {
+    "quoted_at": 1797087540,
+    "expires_at": 1797088200,
+    "arrives_by": 1797174000,
+    "eligible": true,
+    "postage": 1572,
+    "surcharges": 0,
+    "packing": 0,
+    "other": 0,
+    "parcels": 2
+  },
+  "free_plan": null,
+  "options": [
+    {
+      "quoted_at": 1797087540,
+      "expires_at": 1797088200,
+      "arrives_by": 1797174000,
+      "eligible": true,
+      "postage": 786,
+      "surcharges": 0,
+      "packing": 0,
+      "other": 0,
+      "inside_length_mm": 300,
+      "inside_width_mm": 250,
+      "inside_height_mm": 40,
+      "tare_g": 115,
+      "limit_g": 400
+    }
+  ]
+}

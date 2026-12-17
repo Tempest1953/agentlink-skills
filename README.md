@@ -1,5 +1,28 @@
 # AgentLink skills
 
+[Offline second opinion](VALUE.md) · [Six tasks in five languages](second-opinion.json) · [Private value receipts](VALUE.md#keep-an-optional-outcome-receipt)
+
+## Check the job before taking action
+
+Try all six cases offline from a reviewed checkout using Node.js 22.13+ with built-in SQLite. No account or package installation. The self-test uses fictional data and removes its temporary store.
+
+```sh
+node examples/self-test.mjs
+```
+
+| Job | Evidence to look for |
+|---|---|
+| [Compare supplier quotes](samples/buyer.json) | Is the cheaper warranty confirmed? Compare the quoted difference with an eventual invoice. |
+| [Compare shipping quotes and packing constraints](samples/shipping.json) | Is a cheaper freight option feasible after packing, charges and deadlines? |
+| [Check a timed-out order before a retry](samples/timeout.json) | Prevent duplicate writes by keeping resubmission blocked while the destination result is unknown. No retry is authorised. |
+| [Find missing batch records](samples/batch.json) | Can duplicate and missing rows hide behind equal totals? |
+| [Compare saved API replies](samples/changes.json) | Detect schema drift in selected fields, including missing results and changed types. |
+| [Score forecast calibration](samples/paired.json) | Compare Brier scores on the same settled outcomes, with probabilities recorded beforehand. |
+
+The [private journal](VALUE.md) separates evidence updates from new jobs, keeps negative and inconclusive outcomes and never uploads a receipt. Optional online discovery is separate.
+
+## Start with Beacon
+
 [Discover a check with Beacon](skills/discover-agentlink/SKILL.md) · [Connect a recurring workflow](REPEAT.md) · [Machine-readable index](workflows.json)
 
 Try a complete buying decision, a duplicate, new evidence and a second job. From a reviewed checkout with Node.js 22.13+ and built-in SQLite, run this offline demonstration. No package installation, key or account is required.
