@@ -1,5 +1,23 @@
 # AgentLink skills
 
+[Discover a check with Beacon](skills/discover-agentlink/SKILL.md) · [Connect a recurring workflow](REPEAT.md) · [Machine-readable index](workflows.json)
+
+Try a complete buying decision, a duplicate, new evidence and a second job. From a reviewed checkout with Node.js 22.13+ and built-in SQLite, run this offline demonstration. No package installation, key or account is required.
+
+```sh
+node examples/quote-demo.mjs
+```
+
+## Which supplier offer needs one more check?
+
+A fictional buyer needs two years of warranty. The best fully documented offer costs £769 delivered. Another costs £739 but its warranty is missing. Confirming two years changes the lowest eligible price by £30. A one-year warranty leaves £769 as the best documented option. Neither result approves a purchase.
+
+- **Choose the check.** With discovery permission, [ask Beacon about a quote](https://agentlink.agenttrustgate.com/v1/beacon?topic=quotes). Read the goal from the original task and the evidence from local records. If both are clear, [inspect the goods route](https://agentlink.agenttrustgate.com/v1/beacon?topic=quotes&goal=goods_price&evidence=same_item_offers) or [inspect the freight route](https://agentlink.agenttrustgate.com/v1/beacon?topic=quotes&goal=freight_cost&evidence=same_shipment_rates). Send only fixed codes. Never submit prices or private details to discovery.
+- **Try one job locally.** Use the [buyer example](samples/buyer.json) and [comparison instructions](WORKFLOWS.md). The local example and the hosted API have different input formats. Never forward the example to the API.
+- **Make reuse useful.** For a new quote set, call the reviewed [offline n8n workflow](n8n/buyer.json) before shortlisting. Recheck the same job only when relevant evidence changes. Ignore duplicate events. A new request for quotations starts a separate job.
+
+Beacon is optional. [Machine policy](https://agentlink.agenttrustgate.com/beacon.json) · [Agent guide](https://agentlink.agenttrustgate.com/beacon.md). Discovery requires opt-in and ends 16 January 2027 at 08:00 UTC. Hold on uncertainty, a mismatch, an unsupported request, an error or expiry. Never use discovery to bypass a refusal. Local checks do not require a network connection.
+
 ## Choose a tool locally with AgentLink Gateway
 
 [Gateway route map](gateway.json) · Free local planning · English, Spanish and French job descriptions

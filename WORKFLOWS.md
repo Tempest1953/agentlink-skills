@@ -9,6 +9,16 @@ Choose one trigger in the calling system. Each run accepts one JSON object, retu
 3. On receipt of evidence, pass the updated set through the same check. With 24 months confirmed, offer three becomes the lowest documented match. Six months excludes it. Missing evidence leaves it open. Treat these as updates to one job. Keep negotiations, approvals and purchasing in the caller.
 4. Run again on a different request for quotations. Compare elapsed time and total cost with the caller’s normal free process. Keep a measured result only where the outcomes are equivalent.
 
+## Returning for a different job
+
+The [recurring adapter](REPEAT.md) uses a local file to recognise redeliveries after a restart. It accepts the existing buyer, batch and score formats in an event envelope. Use [the example](samples/buyer-event.json) with a fresh test store. The existing n8n child workflows remain offline and stateless. When using n8n alone, keep job references and duplicate suppression in the parent. An n8n import does not enable Beacon or schedule jobs.
+
+Keep discovery optional. If the operator has enabled it, use the fixed codes in [workflows.json](workflows.json) to distinguish a goods comparison from freight. Stop if the task requires legal interpretation, action or an unsupported review. No network request is needed for a known offline comparison.
+
+For an authorised quote workflow, trigger the local comparison once when a new comparable set arrives. If a warranty changes the result, retain the original job reference for that update. Suppress duplicate snapshots. A separate buying decision with its own new quote set starts another job. Leave all purchases and approvals with the calling system.
+
+For voluntary local measurement, use the existing [outcome format](outcome.schema.json). Separate offline comparisons and confirmed hosted checks. Count only genuinely distinct jobs. Exclude examples, replays, retries, discovery reads and updates within the original job. An operator alias alone does not establish independent ownership. No report is sent automatically.
+
 ## Choose a starting point
 
 | Job | Command from this repository | Import one local n8n child |
@@ -54,4 +64,4 @@ Keep an optional local [redacted job outcome](outcome.schema.json). Choose a fre
 
 ## Verification
 
-Run `node --test tests/logic.test.mjs`, `node tests/check-install.mjs` and `python3 -B tests/check-action.py` from a full checkout. The n8n fixture builder is exclusively for a new disposable test database. Its fixed test IDs must never be imported into an existing instance. Verify file digests against the pinned revision before connecting any workflow.
+Run `node --test tests/logic.test.mjs tests/repeat.test.mjs` with Node.js 22.13+ and built-in SQLite, then `node tests/check-install.mjs` and `python3 -B tests/check-action.py` from a full checkout. The n8n fixture builder is exclusively for a new disposable test database. Its fixed test IDs must never be imported into an existing instance. Verify file digests against the pinned revision before connecting any workflow.

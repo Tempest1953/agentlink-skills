@@ -13,6 +13,67 @@
     "telemetry": false,
     "submission_url": null
   },
+  "optional_beacon": {
+    "default_enabled": false,
+    "operator_opt_in_required": true,
+    "mode": "DISCOVERY_ONLY",
+    "expires_at": "2027-01-16T08:00:00.000Z",
+    "method": "GET",
+    "url": "https://agentlink.agenttrustgate.com/v1/beacon",
+    "policy": "https://agentlink.agenttrustgate.com/beacon.json",
+    "mcp_tool": "agentlink_beacon",
+    "max_questions": 1,
+    "automatic_retry": false,
+    "sends_job_data": false,
+    "executes_tools": false,
+    "authorizes_actions": false,
+    "price_usd": 0,
+    "billing_enabled": false,
+    "rules": [
+      "Use the original assignment and independently available evidence. Never infer evidence from a goal.",
+      "Only use fixed codes. If the topic is clear but the goal needs clarification, ask once. Stop if still uncertain.",
+      "On failure, expiry, conflict or HOLD, stop. No event fallback. Never execute from a suggestion."
+    ],
+    "quote_question": {
+      "topic": "quotes"
+    },
+    "examples": [
+      {
+        "input": {
+          "topic": "quotes",
+          "goal": "goods_price",
+          "evidence": "same_item_offers"
+        },
+        "decision": "SUGGESTION",
+        "tool": "check_buyer_offers"
+      },
+      {
+        "input": {
+          "topic": "quotes",
+          "goal": "freight_cost",
+          "evidence": "same_shipment_rates"
+        },
+        "decision": "SUGGESTION",
+        "tool": "check_shipping_savings"
+      },
+      {
+        "input": {
+          "topic": "quotes",
+          "goal": "contract_terms",
+          "evidence": "unknown"
+        },
+        "decision": "HOLD"
+      }
+    ],
+    "repeat": {
+      "workflow": "buyer",
+      "start": "new_comparable_quote_set",
+      "same_job": "new_material_evidence",
+      "duplicate": "ignore",
+      "automatic_feedback": false
+    },
+    "skill": "skills/discover-agentlink/SKILL.md"
+  },
   "workflows": [
     {
       "task": "buyer",
@@ -100,5 +161,45 @@
     }
   ],
   "requires": "Node.js 22+ for CLI, or an existing n8n environment for offline workflows",
-  "install_directory": "https://github.com/Tempest1953/agentlink-skills"
+  "install_directory": "https://github.com/Tempest1953/agentlink-skills",
+  "recurring": {
+    "manual": "REPEAT.md",
+    "adapter": "repeat.mjs",
+    "requires": "Node.js 22.13+ with built-in SQLite",
+    "demo_argv": [
+      "node",
+      "examples/quote-demo.mjs"
+    ],
+    "sample": "samples/buyer-event.json",
+    "envelope": [
+      "job_nonce",
+      "revision",
+      "job"
+    ],
+    "state": "operator_private_local_file",
+    "tasks": [
+      "buyer",
+      "batch",
+      "score"
+    ],
+    "beacon_opt_in_tasks": [
+      "buyer",
+      "batch"
+    ],
+    "read_only_discovery": true,
+    "default_network": false,
+    "automatic_retry": false,
+    "automatic_purchase": false,
+    "automatic_telemetry": false,
+    "schedule": null,
+    "triggers": {
+      "buyer": "new_comparable_offers_or_material_evidence",
+      "batch": "export_received",
+      "score": "outcomes_settled"
+    },
+    "new_snapshot": "FIRST_SNAPSHOT",
+    "same_job_changed": "EVIDENCE_UPDATE",
+    "skip": "DUPLICATE",
+    "on_unverified": "HOLD"
+  }
 }

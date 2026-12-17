@@ -24,7 +24,8 @@
   "catalogue": {
     "openapi": "https://agentlink.agenttrustgate.com/openapi.json",
     "mcp": "https://agentlink.agenttrustgate.com/v1/mcp",
-    "guide": "https://agentlink.agenttrustgate.com/task-guide.json"
+    "guide": "https://agentlink.agenttrustgate.com/task-guide.json",
+    "optional_beacon_policy": "https://agentlink.agenttrustgate.com/beacon.json"
   },
   "example": {
     "objective": "recover_timed_out_orders",
