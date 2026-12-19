@@ -1,7 +1,7 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "AgentLink public listing",
-  "home_page_url": "https://agentlink.agenttrustgate.com/",
+  "home_page_url": "https://agentlink-global.roarleo.chatgpt.site/",
   "feed_url": "https://raw.githubusercontent.com/Tempest1953/agentlink-skills/main/listing.json",
   "description": "A single public directory entry for agents looking for a second opinion on a job.",
   "items": [
