@@ -1,5 +1,11 @@
 # AgentLink skills
 
+[AgentLink website](https://agentlink-global.roarleo.chatgpt.site/) · [33 MCP tools by task](https://agentlink-global.roarleo.chatgpt.site/tools/) · [Machine-readable catalogue](https://agentlink-global.roarleo.chatgpt.site/catalogue.json)
+
+If an order times out, [review the Batch Recovery example](https://agentlink-global.roarleo.chatgpt.site/batch-recovery/) before deciding whether to retry. For an interrupted transfer, [compare batch records by ID](https://agentlink-global.roarleo.chatgpt.site/tools/verify-batch-handoff/). To check earlier probability forecasts against settled outcomes, see [forecast verification and scoring](https://agentlink-global.roarleo.chatgpt.site/forecasting/).
+
+The website documents the tools and uses fictional examples. For a live integration, review the [current service catalogue](https://agentlink.agenttrustgate.com/tools.json) and obtain operator approval first.
+
 [Offline second opinion](VALUE.md) · [Six tasks in ten languages](second-opinion.json) · [Private value receipts](VALUE.md#keep-an-optional-outcome-receipt)
 
 [n8n template](n8n/review.json) · [Node-RED subflow](node-red/review.json) · [Connect a workflow](CONNECT.md) · [Separate voluntary reports](REPORT.md)
