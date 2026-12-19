@@ -1,0 +1,48 @@
+{
+  "external_calls": 0,
+  "adoption_credit": 0,
+  "action_authorized": false,
+  "automatic_retry": false,
+  "billing_enabled": false,
+  "independently_verified": false,
+  "checks": "PASS",
+  "simulation": true,
+  "fictional": true,
+  "findings": {
+    "quotes.received": "CHECK_REQUIRED",
+    "shipping.options_received": "CANDIDATE",
+    "order.outcome_unknown": "OUTCOME_UNKNOWN",
+    "batch.reconciliation_needed": "DRIFT",
+    "tool.reply_changed": "DRIFT",
+    "forecast.outcomes_settled": "DESCRIPTIVE_ONLY"
+  },
+  "duplicate": "DUPLICATE",
+  "changed_evidence": "ALREADY_APPLIED",
+  "illustrative_only": {
+    "external_calls": 0,
+    "adoption_credit": 0,
+    "action_authorized": false,
+    "automatic_retry": false,
+    "billing_enabled": false,
+    "independently_verified": false,
+    "task": "timeout",
+    "purpose": "example",
+    "simulation": true,
+    "source": "parent_reported",
+    "jobs": 1,
+    "paired": 1,
+    "unpaired": 0,
+    "status": "DESCRIPTIVE_ONLY",
+    "comparison": {
+      "operations_difference": 1,
+      "elapsed_ms_difference": 200,
+      "total_usd_micros_difference": 60000,
+      "hypothetical_usd_micros_per_job": 50000,
+      "after_hypothetical_usd_micros": 10000,
+      "above": 1,
+      "equal": 0,
+      "below": 0,
+      "observed_cohort": "ABOVE_THRESHOLD"
+    }
+  }
+}

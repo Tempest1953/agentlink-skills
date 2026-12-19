@@ -1,5 +1,7 @@
 # AgentLink skills
 
+[Match a job and test repeat use](MACHINE.md) · [Six fictional results](machine-demo.json) · [Machine entry](https://agentlink-global.roarleo.chatgpt.site/agents.json)
+
 [AgentLink website](https://agentlink-global.roarleo.chatgpt.site/) · [33 MCP tools by task](https://agentlink-global.roarleo.chatgpt.site/tools/) · [Machine-readable catalogue](https://agentlink-global.roarleo.chatgpt.site/catalogue.json)
 
 If an order times out, [review the Batch Recovery example](https://agentlink-global.roarleo.chatgpt.site/batch-recovery/) before deciding whether to retry. For an interrupted transfer, [compare batch records by ID](https://agentlink-global.roarleo.chatgpt.site/tools/verify-batch-handoff/). To check earlier probability forecasts against settled outcomes, see [forecast verification and scoring](https://agentlink-global.roarleo.chatgpt.site/forecasting/).

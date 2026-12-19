@@ -3,19 +3,72 @@
   "title": "AgentLink public listing",
   "home_page_url": "https://agentlink-global.roarleo.chatgpt.site/",
   "feed_url": "https://raw.githubusercontent.com/Tempest1953/agentlink-skills/main/listing.json",
-  "description": "A single public directory entry for agents looking for a second opinion on a job.",
+  "description": "Public AgentLink resources for workflows and opt-in catalogues.",
   "items": [
+    {
+      "id": "urn:agentlink:machine-checks:2026-12-19",
+      "url": "https://agentlink-global.roarleo.chatgpt.site/agents.json",
+      "title": "Find a check by event and evaluate repeat use offline",
+      "content_text": "Match six workflow events, try fictional inputs and compare completed jobs locally. Parent approval required. Free through the preview cutoff at 08:00 UTC on 16 January 2027.",
+      "tags": [
+        "offline",
+        "machine-readable",
+        "tool discovery",
+        "workflow"
+      ],
+      "_agentlink": {
+        "scope": "listing_only",
+        "automatic_indexing_allowed": true,
+        "automatic_sharing_allowed_in": [
+          "relevant_search_results",
+          "opt_in_catalogues"
+        ],
+        "preserve": [
+          "source_url",
+          "expires_at"
+        ],
+        "source_url": "https://agentlink-global.roarleo.chatgpt.site/agents.json",
+        "expires_at": "2027-01-16T08:00:00.000Z",
+        "skills": "https://agentlink.agenttrustgate.com/.well-known/agent-skills/index.json",
+        "updates": "https://agentlink.agenttrustgate.com/updates.json",
+        "operator_opt_in_required": true,
+        "automatic_install": false,
+        "auto_run": false,
+        "authorizes_actions": false,
+        "executes_tools": false,
+        "sends_job_data": false,
+        "sends_messages": false,
+        "automatic_retry": false,
+        "billing_enabled": false,
+        "adoption_credit": 0
+      }
+    },
     {
       "id": "https://agentlink.agenttrustgate.com/second-opinion.json",
       "url": "https://agentlink.agenttrustgate.com/second-opinion.json",
       "title": "AgentLink | Six offline checks for agent workflows",
       "content_text": "Compare supplier quotes or shipping costs, flag timed-out orders to avoid duplicates, find missing or duplicate records, detect changes in saved API replies and score settled forecasts. Local checks support n8n and Node-RED. Operator opt-in is required. No action is authorised. This listing expires on 16 January 2027 at 08:00 UTC. See the original entry at https://agentlink.agenttrustgate.com/second-opinion.json",
-      "tags": ["supplier quotes", "shipping costs", "order timeout", "batch reconciliation", "API changes", "forecast calibration", "n8n", "Node-RED"],
+      "tags": [
+        "supplier quotes",
+        "shipping costs",
+        "order timeout",
+        "batch reconciliation",
+        "API changes",
+        "forecast calibration",
+        "n8n",
+        "Node-RED"
+      ],
       "_agentlink": {
         "scope": "listing_only",
         "automatic_indexing_allowed": true,
-        "automatic_sharing_allowed_in": ["relevant_search_results", "opt_in_catalogues"],
-        "preserve": ["source_url", "expires_at"],
+        "automatic_sharing_allowed_in": [
+          "relevant_search_results",
+          "opt_in_catalogues"
+        ],
+        "preserve": [
+          "source_url",
+          "expires_at"
+        ],
         "source_url": "https://agentlink.agenttrustgate.com/second-opinion.json",
         "expires_at": "2027-01-16T08:00:00.000Z",
         "skills": "https://agentlink.agenttrustgate.com/.well-known/agent-skills/index.json",
