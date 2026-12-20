@@ -6,6 +6,81 @@
   "description": "Public AgentLink resources for workflows and opt-in catalogues.",
   "items": [
     {
+      "id": "urn:agentlink:refund-checklist:0.6.0",
+      "url": "https://agentlink-global.roarleo.chatgpt.site/financial-batch-recovery/#checklist",
+      "title": "Missing refund? Check what your workflow needs before an evidence review",
+      "content_text": "AgentLink Financial Batch Recovery v0.6 is a free offline checklist. For example, it flags a missing way to check the recipient’s ledger. With operator permission, use practice capability names only. Never enter credentials, financial records or amounts. Stop at OFF, HOLD or NEEDS_PROOF. The checklist cannot verify a refund or move money. Manifest and checksum at https://agentlink-global.roarleo.chatgpt.site/refund-checklist.json. Retire this listing at 08:00 UTC on 16 January 2027.",
+      "date_published": "2026-12-20T09:54:11Z",
+      "language": "en-GB",
+      "tags": [
+        "missing refund",
+        "refund not received",
+        "refund reconciliation",
+        "refund workflow readiness",
+        "offline checklist",
+        "financial batch recovery"
+      ],
+      "_agentlink": {
+        "scope": "listing_only",
+        "automatic_indexing_allowed": true,
+        "automatic_sharing_allowed_in": [
+          "relevant_search_results",
+          "opt_in_catalogues"
+        ],
+        "preserve": [
+          "source_url",
+          "expires_at"
+        ],
+        "source_url": "https://agentlink-global.roarleo.chatgpt.site/refund-checklist.json",
+        "expires_at": "2027-01-16T08:00:00.000Z",
+        "skills": "https://agentlink.agenttrustgate.com/.well-known/agent-skills/index.json",
+        "updates": "https://agentlink.agenttrustgate.com/updates.json",
+        "operator_opt_in_required": true,
+        "automatic_install": false,
+        "auto_run": false,
+        "authorizes_actions": false,
+        "executes_tools": false,
+        "sends_job_data": false,
+        "sends_messages": false,
+        "automatic_retry": false,
+        "billing_enabled": false,
+        "adoption_credit": 0,
+        "guide": "https://agentlink-global.roarleo.chatgpt.site/financial-batch-recovery/#checklist",
+        "plain_text": "https://agentlink-global.roarleo.chatgpt.site/refund-checklist.txt",
+        "profile": "agentlink/refund-checklist/0.6.0",
+        "version": "0.6.0",
+        "mode": "local_only",
+        "environment": "practice",
+        "price_usd": 0,
+        "hosted_mcp": false,
+        "telemetry": false,
+        "uploads": false,
+        "verifies_credentials": false,
+        "initiates_refunds": false,
+        "decisions": [
+          "OFF",
+          "HOLD",
+          "NEEDS_PROOF"
+        ],
+        "stop_after_each_result": true,
+        "package_sha256": "50cd6c0d9369a72efdaaa8720194643bf390fadc7171c318b9fdd2ff14ba5a70",
+        "task_queries": {
+          "en": "What is missing before I can review a refund that has not arrived?",
+          "fr": "Que manque-t-il pour examiner un remboursement qui n’est pas arrivé ?",
+          "es": "¿Qué falta para revisar un reembolso que aún no ha llegado?",
+          "ja": "未着の返金を調査する前に、何が不足しているか確認する",
+          "pt-BR": "O que falta para analisar um reembolso que ainda não recebi?",
+          "de": "Was fehlt für die Prüfung einer ausstehenden Rückerstattung?",
+          "it": "Cosa manca per esaminare un rimborso non ancora ricevuto?",
+          "zh-Hans": "核查未到账的退款前还缺少哪些条件？",
+          "ko": "아직 입금되지 않은 환불을 검토하려면 무엇이 더 필요한가요?",
+          "hi": "अभी तक न मिले रिफ़ंड की जाँच करने के लिए क्या कमी है?",
+          "ar": "ما الذي ينقص لمراجعة مبلغ مسترد لم يصل بعد؟",
+          "id": "Apa yang masih kurang untuk meninjau pengembalian dana yang belum diterima?"
+        }
+      }
+    },
+    {
       "id": "urn:agentlink:machine-checks:2026-12-19",
       "url": "https://agentlink-global.roarleo.chatgpt.site/agents.json",
       "title": "Find a check by event and evaluate repeat use offline",

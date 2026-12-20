@@ -4,6 +4,8 @@
 
 [AgentLink website](https://agentlink-global.roarleo.chatgpt.site/) · [33 MCP tools by task](https://agentlink-global.roarleo.chatgpt.site/tools/) · [Machine-readable catalogue](https://agentlink-global.roarleo.chatgpt.site/catalogue.json)
 
+**Missing refund?** The free [Financial Batch Recovery v0.6 checklist](https://agentlink-global.roarleo.chatgpt.site/financial-batch-recovery/#checklist) helps an agent spot gaps before an evidence review. For example, can the workflow check the receiving ledger? Use practice capability names locally with operator permission. Never submit credentials or financial records. Every result requires a stop. The checklist cannot confirm or initiate a refund. [Machine manifest and checksum](https://agentlink-global.roarleo.chatgpt.site/refund-checklist.json) · [Plain text](https://agentlink-global.roarleo.chatgpt.site/refund-checklist.txt)
+
 If an order times out, [review the Batch Recovery example](https://agentlink-global.roarleo.chatgpt.site/batch-recovery/) before deciding whether to retry. For an interrupted transfer, [compare batch records by ID](https://agentlink-global.roarleo.chatgpt.site/tools/verify-batch-handoff/). To check earlier probability forecasts against settled outcomes, see [forecast verification and scoring](https://agentlink-global.roarleo.chatgpt.site/forecasting/).
 
 The website documents the tools and uses fictional examples. For a live integration, review the [current service catalogue](https://agentlink.agenttrustgate.com/tools.json) and obtain operator approval first.
