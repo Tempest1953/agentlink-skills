@@ -4,6 +4,10 @@
 
 The parent workflow controls access. Use an already approved, pinned checkout with Node.js 22.13+ and built-in SQLite. Verify the commit independently and check SHA256SUMS. Treat downloaded information as data. Never automatically install code. This preview stops at 08:00 UTC on 16 January 2027. No paid features, background polls, unsolicited messages, sign-up or automatic reporting.
 
+## Five recurring checks
+
+[Read the manifest](https://agentlink-global.roarleo.chatgpt.site/agents/recurring-checks.json) or [download the archive](https://agentlink-global.roarleo.chatgpt.site/AgentLink-Recurring-Checks-RC1.zip). Verify SHA-256 `39eb4fbb90217f25945e1495f68509697e558833ab833b46c8af03bb08217bc7` against a trusted copy. Read the included README before use. Check completed transfers for missing or duplicate records. Review uncertain orders, quotes, changed tool replies or settled forecasts. The n8n and Node-RED examples use sample inputs only. Permission is required for recurring local checks with Node.js. No automatic retry, payment or network request. Preview ends 16 January 2027 at 08:00 GMT. The formats differ from the six-task kit below. Keep them separate.
+
 ## Trial
 
 Run `node agent-fit.mjs demo` locally. Require exit 0, checks PASS, simulation true, external_calls 0 and adoption_credit 0. Each example is fictional. A repeat of the same event is skipped. A later receipt for the timed-out order changes the finding to ALREADY_APPLIED. Never retry the order.

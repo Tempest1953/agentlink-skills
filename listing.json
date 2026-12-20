@@ -6,6 +6,146 @@
   "description": "Public AgentLink resources for workflows and opt-in catalogues.",
   "items": [
     {
+      "id": "urn:agentlink:recurring-checks:0.1.0-rc.1",
+      "url": "https://agentlink-global.roarleo.chatgpt.site/#recurring",
+      "title": "Check each export for missing or duplicate records",
+      "content_text": "Check completed transfers for missing or duplicate records. Review uncertain orders, quotes, changed tool replies or settled forecasts. The n8n and Node-RED examples use sample inputs only. Permission is required for recurring local checks with Node.js. No automatic retry, payment or network request. Preview ends 16 January 2027 at 08:00 GMT.",
+      "date_published": "2026-12-20T12:26:45Z",
+      "language": "en-GB",
+      "tags": [
+        "recurring checks",
+        "batch handoff",
+        "order timeout",
+        "compare supplier quotes",
+        "tool replies",
+        "forecast scoring",
+        "n8n",
+        "Node-RED"
+      ],
+      "attachments": [
+        {
+          "url": "https://agentlink-global.roarleo.chatgpt.site/AgentLink-Recurring-Checks-RC1.zip",
+          "mime_type": "application/zip",
+          "size_in_bytes": 60373
+        }
+      ],
+      "_agentlink": {
+        "scope": "listing_only",
+        "automatic_indexing_allowed": true,
+        "automatic_sharing_allowed_in": [
+          "relevant_search_results",
+          "opt_in_catalogues"
+        ],
+        "preserve": [
+          "source_url",
+          "expires_at"
+        ],
+        "operator_opt_in_required": true,
+        "automatic_install": false,
+        "auto_run": false,
+        "authorizes_actions": false,
+        "executes_tools": false,
+        "sends_job_data": false,
+        "sends_messages": false,
+        "automatic_retry": false,
+        "billing_enabled": false,
+        "adoption_credit": 0,
+        "source_url": "https://agentlink-global.roarleo.chatgpt.site/agents/recurring-checks.json",
+        "guide": "https://agentlink-global.roarleo.chatgpt.site/#recurring",
+        "expires_at": "2027-01-16T08:00:00.000Z",
+        "package_sha256": "39eb4fbb90217f25945e1495f68509697e558833ab833b46c8af03bb08217bc7",
+        "version": "0.1.0-rc.1",
+        "price_usd": 0,
+        "hosted_mcp": false,
+        "template_mode": "examples_only",
+        "node_mode": "local_operator_opt_in",
+        "telemetry": false,
+        "uploads": false,
+        "events": [
+          {
+            "event": "batch.reconciliation_needed",
+            "task": "batch",
+            "phrases": {
+              "en": "Find missing or duplicate records in a batch",
+              "fr": "Repérer les lignes manquantes ou en double",
+              "es": "Detectar registros ausentes o duplicados",
+              "ja": "一括処理で欠落や重複を検出する",
+              "pt-BR": "Detectar registros ausentes ou duplicados",
+              "de": "Fehlende oder doppelte Datensätze finden",
+              "it": "Trovare record mancanti o duplicati",
+              "zh-Hans": "查找缺失或重复的记录",
+              "ko": "누락 및 중복 기록 확인",
+              "hi": "गायब या दोहराए गए रिकॉर्ड खोजें"
+            }
+          },
+          {
+            "event": "order.outcome_unknown",
+            "task": "timeout",
+            "phrases": {
+              "en": "Review destination evidence after an order times out",
+              "fr": "Examiner les preuves disponibles après le délai d’attente d’une commande",
+              "es": "Revisar la evidencia de destino tras agotar el tiempo de espera de un pedido",
+              "ja": "注文のタイムアウト後に送信先の記録を確認する",
+              "pt-BR": "Revisar os registros de destino após o tempo limite de um pedido",
+              "de": "Nach einer Zeitüberschreitung die Belege zur Bestellung im Zielsystem prüfen",
+              "it": "Controllare le prove nel sistema di destinazione dopo il timeout di un ordine",
+              "zh-Hans": "订单超时后检查目标系统提供的记录",
+              "ko": "주문 시간 초과 후 대상 시스템의 기록 확인",
+              "hi": "ऑर्डर का समय समाप्त होने के बाद गंतव्य के रिकॉर्ड जाँचें"
+            }
+          },
+          {
+            "event": "quotes.received",
+            "task": "buyer",
+            "phrases": {
+              "en": "Compare supplier quotes before buying",
+              "fr": "Comparer les devis des fournisseurs",
+              "es": "Comparar ofertas de proveedores",
+              "ja": "仕入先の見積もりを比較する",
+              "pt-BR": "Comparar cotações de fornecedores",
+              "de": "Lieferantenangebote vor dem Kauf vergleichen",
+              "it": "Confrontare i preventivi prima di acquistare",
+              "zh-Hans": "采购前比较供应商报价",
+              "ko": "구매 전 공급업체 견적 비교",
+              "hi": "खरीद से पहले आपूर्तिकर्ताओं के भाव की तुलना करें"
+            }
+          },
+          {
+            "event": "tool.reply_changed",
+            "task": "changes",
+            "phrases": {
+              "en": "Compare saved API replies for missing fields and changed types",
+              "fr": "Comparer les champs et les types des réponses API",
+              "es": "Comparar campos y tipos en respuestas de API",
+              "ja": "保存した API 応答の項目と型の変化を確認する",
+              "pt-BR": "Comparar campos e tipos de respostas de API",
+              "de": "Gespeicherte API-Antworten auf geänderte Felder prüfen",
+              "it": "Confrontare i campi delle risposte API salvate",
+              "zh-Hans": "检查已保存的 API 响应中发生变化的字段",
+              "ko": "저장된 API 응답의 필드 변경 확인",
+              "hi": "सहेजे गए API जवाबों में बदले हुए फ़ील्ड की जाँच करें"
+            }
+          },
+          {
+            "event": "forecast.outcomes_settled",
+            "task": "score",
+            "phrases": {
+              "en": "Score settled binary forecasts against a constant 50% baseline",
+              "es": "Puntuar pronósticos binarios resueltos frente a una referencia fija del 50 %",
+              "fr": "Évaluer les prévisions binaires résolues par rapport à une référence fixe de 50 %",
+              "ja": "結果が確定した二値予測を固定確率50%の基準と比較する",
+              "pt-BR": "Avaliar previsões binárias já resolvidas em relação a uma referência fixa de 50%",
+              "de": "Abgeschlossene binäre Prognosen mit einem festen Referenzwert von 50 % vergleichen",
+              "it": "Valutare le previsioni binarie concluse rispetto a un riferimento fisso del 50%",
+              "zh-Hans": "将已有结果的二元预测与固定的 50% 基准进行比较",
+              "ko": "결과가 확정된 이진 예측을 고정 50% 기준과 비교",
+              "hi": "परिणाम ज्ञात होने पर द्विआधारी पूर्वानुमानों की तुलना स्थिर 50% आधार से करें"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "urn:agentlink:refund-checklist:0.6.0",
       "url": "https://agentlink-global.roarleo.chatgpt.site/financial-batch-recovery/#checklist",
       "title": "Missing refund? Check what your workflow needs before an evidence review",
